@@ -34,7 +34,7 @@ function start(){
  const select=el('select',{ariaLabel:'Language',onchange(){LANG=this.value;try{localStorage.setItem('lang',LANG)}catch{}render()}},...CODES.filter(k=>I18N[k]).map(k=>el('option',{value:k,textContent:LANGS[k]})));
  $('header').append(select);
  function render(){
-  document.documentElement.lang=LANG;document.documentElement.dir=['ar','yi'].includes(LANG)?'rtl':'ltr';select.value=LANG;
+  document.documentElement.lang=LANG;document.documentElement.dir=['ar','yi','fa','ur'].includes(LANG)?'rtl':'ltr';select.value=LANG;
   $('#tag').textContent=t(0);document.title=`${APP.name} — ${t(0)}`;layer?.clearLayers();
   const main=$('main');main.replaceChildren();redraw=()=>{};APP.mount(main);
   main.append(el('p',{className:'small'},c(5)+' · ',el('a',{href:'https://vatra.fediverse.ro/app/',textContent:'VATRA'}),' · © Alexio · Apache-2.0'));
