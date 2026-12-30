@@ -41,4 +41,5 @@ function start(){
   if(place)redraw(...place);
  }
  render();
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
