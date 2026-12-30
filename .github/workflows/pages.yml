@@ -3,7 +3,7 @@ on:
   push: { branches: [main] }
   schedule: [{ cron: '17 1 * * *' }]
   workflow_dispatch:
-permissions: { contents: write }
+permissions: { contents: write, pages: write }
 jobs:
   pages:
     runs-on: ubuntu-26.04
@@ -19,3 +19,6 @@ jobs:
           git add -A -f
           git -c user.name=Alexio -c user.email=alexio@trom.tf commit -qm "Publicare $GITHUB_SHA"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" gh-pages
+      - name: Cere reconstruirea paginii
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env: { GH_TOKEN: '${{ github.token }}' }
