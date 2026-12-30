@@ -1,0 +1,21 @@
+name: Publicare
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '17 1 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  pages:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -I tools/soseste.py app/data/soseste
+      - name: Publică pe ramura gh-pages
+        run: |
+          mkdir ../_site
+          cp -r app index.html go.js CNAME .nojekyll LICENSE ../_site/
+          cd ../_site
+          git init -q -b gh-pages
+          git add -A -f
+          git -c user.name=Alexio -c user.email=alexio@trom.tf commit -qm "Publicare $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" gh-pages

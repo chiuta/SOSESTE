@@ -1,0 +1,17 @@
+{
+ "name": "SOSEȘTE — plecări din stațiile de lângă tine",
+ "short_name": "SOSEȘTE",
+ "lang": "ro",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#00695c",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
